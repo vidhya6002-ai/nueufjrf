@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Women's Day E-Card | Raaga Club</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #fde2e4, #f9c5d1, #fbcfe8);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 🌸 Floral Watermark Pattern */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ec4899' fill-opacity='0.05'%3E%3Cpath d='M100 40c10-20 30-20 40 0 10 20-10 40-40 60-30-20-50-40-40-60 10-20 30-20 40 0z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 0;
+}
+
+/* ✨ Sparkles */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: sparkle 4s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+  0% { transform: translateY(0px) scale(0.8); opacity: 0.3; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(0px) scale(0.8); opacity: 0.3; }
+}
+
+.card {
+  background: #fff;
+  max-width: 420px;
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  overflow: hidden;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  color: #fff;
+  padding: 30px 20px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin: 0;
+}
+
+.header p {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.illustration { padding: 20px; }
+
+.illustration img { width: 120px; }
+
+.content { padding: 0 25px 25px; }
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.message {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: #444;
+  min-height: 120px;
+  line-height: 1.6;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+.actions button {
+  margin: 8px 4px 0;
+  background: #ec4899;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.actions button:hover {
+  background: #be185d;
+}
+
+.footer {
+  background: #fdf2f8;
+  padding: 15px;
+  font-size: 13px;
+  color: #555;
+}
+
+.footer span {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #be185d;
+}
+
+.caption {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+audio { display: none; }
+
+</style>
+</head>
+
+<body>
+
+<!-- Sparkles -->
+<div class="sparkle" style="top:20%; left:15%; animation-delay:0s;"></div>
+<div class="sparkle" style="top:40%; left:80%; animation-delay:1s;"></div>
+<div class="sparkle" style="top:70%; left:30%; animation-delay:2s;"></div>
+<div class="sparkle" style="top:60%; left:60%; animation-delay:3s;"></div>
+
+<div class="card">
+  <div class="header">
+    <h1>Happy Women's Day</h1>
+    <p>A little note of love, just for her</p>
+  </div>
+
+  <div class="illustration">
+    <img src="https://illustrations.popsy.co/pink/woman-holding-heart.svg" alt="Woman illustration">
+  </div>
+
+  <div class="content">
+    <input type="text" id="nameInput" placeholder="Enter her name" />
+
+    <select onchange="showMessage(this.value)">
+      <option value="">Choose who you're sending this to</option>
+      <option value="mom">Mother</option>
+      <option value="sister">Sister</option>
+      <option value="wife">Wife</option>
+      <option value="friend">Friend</option>
+      <option value="daughter">Daughter</option>
+    </select>
+
+    <div class="message" id="message">Select a role to reveal a message ✨</div>
+
+    <div class="actions">
+      <button onclick="copyMessage()">Copy</button>
+      <button onclick="shareMessage()">Share</button>
+      <button onclick="playMusic()">Play Music</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Raaga Club</span>
+    <div class="caption">A soft note of gratitude, woven with love.</div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8b0d58c5b2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const messages = {
+  mom: "You are the rhythm that held my world together, the warmth in every silent prayer.",
+  sister: "You are my forever friend, stitched with shared secrets and loud laughter.",
+  wife: "In you, love learned patience and grace. You turn ordinary days into poetry.",
+  friend: "You chose me, and I chose you — in chaos and calm. Thank you for being my safe place.",
+  daughter: "You are tomorrow wrapped in wonder. May you always know your light is enough."
+};
+
+function showMessage(type) {
+  const name = document.getElementById('nameInput').value || 'You';
+  const base = messages[type] || '';
+  document.getElementById('message').innerText =
+    base ? `Dear ${name}, ${base}` :
+    'Select a role to reveal a message ✨';
+}
+
+function copyMessage() {
+  const text = document.getElementById('message').innerText;
+  navigator.clipboard.writeText(text);
+  alert('Message copied 💖');
+}
+
+function shareMessage() {
+  const text = document.getElementById('message').innerText;
+  if (navigator.share) {
+    navigator.share({ text });
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+  }
+}
+
+function playMusic() {
+  document.getElementById('bgMusic').play();
+}
+</script>
+
+</body>
+</html>
